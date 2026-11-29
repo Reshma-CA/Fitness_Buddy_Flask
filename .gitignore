@@ -1,1 +1,4 @@
 myvenv/
+instance/
+__pycache__/
+migrations/

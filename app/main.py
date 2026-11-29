@@ -31,7 +31,7 @@ def new_workout_post():
     db.session.add(workout)
     db.session.commit()
 
-    flash("your workout has been added")
+    flash("your workout has been added","info")
 
     return redirect(url_for('main.user_workouts'))
 
@@ -51,7 +51,7 @@ def Edit_workouts(id):
         workout.pushups = request.form.get('pushups',workout.pushups)
         workout.comment = request.form.get('comment',workout.comment)
         db.session.commit()
-        flash("your workout has been updated!!!")
+        flash("your workout has been updated!!!","success")
         return redirect(url_for('main.user_workouts'))
     
     return render_template('edit_workouts.html',workout=workout)
@@ -62,5 +62,5 @@ def delete_workout(id):
      workout = Workout.query.get_or_404(id)
      db.session.delete(workout)
      db.session.commit()
-     flash("your workout has been deleted")
+     flash("your workout has been deleted","danger")
      return redirect(url_for('main.user_workouts'))

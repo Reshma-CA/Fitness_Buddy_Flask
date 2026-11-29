@@ -15,7 +15,7 @@ def create_app():
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL')
     print("Database URL:", os.environ.get('DATABASE_URL'))
 
-    # app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///db.sqlite' 
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///db.sqlite' 
     # postgresql://workoutapp_ilsk_user:m00vsFZ6cEA7dGButojbFN1oWOZCabAq@dpg-crt4o4t6l47c73d6n630-a.oregon-postgres.render.com/workoutapp_ilsk
 
     # Initialize the database

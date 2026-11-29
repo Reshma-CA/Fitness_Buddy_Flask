@@ -8,13 +8,17 @@
 </center> 
 
 <center>
-  {% with messages = get_flashed_messages() %}
-  {% if messages %}
-    <div class="alert alert-info flashes" role="alert" style="color:red;">
-      {{ messages[0] }}
-    </div>
-  {% endif %}
-{% endwith %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}"
+                     role="alert"
+                     style="font-weight: bold; width: fit-content;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
 </center>
 
 
@@ -23,21 +27,23 @@
     <table class="table table-hover"  style="width: 80%; height: 300px; margin: auto; border-collapse: collapse;">
         <thead style="background-color: #f8f9fa;">
           <tr>
-            <th scope="col">id</th>
+            <th scope="col">Workout No.</th>
             <th scope="col">Push-Ups</th>
             <th scope="col">Performed At</th>
             <th scope="col">Comment</th>
+            <th scope="col">Edit</th>
+            <th scope="col">Delete</th>
           </tr>
         </thead>
         <tbody>
             {% for item in workouts %}
           <tr>
-            <th scope="row">{{item.id}}</th>
+            <th scope="row">{{ (workouts.page - 1) * workouts.per_page + loop.index }}</th>
             <td>{{item.pushups}}</td>
             <td>{{ item.date_posted.strftime('%d/%m/%y') }}</td> 
             <td>{{item.comment}}</td>
-            <td><a href="{{ url_for('main.Edit_workouts', id=item.id) }}" class="btn btn-success">Edit</a></td>
-            <td><a href="{{ url_for('main.delete_workout', id=item.id) }}" class="btn btn-danger">Delete</a></td>
+            <td><a href="{{ url_for('main.Edit_workouts', id=item.id) }}" class="btn btn-success">Update Workout</a></td>
+            <td><a href="{{ url_for('main.delete_workout', id=item.id) }}" class="btn btn-danger">Remove Workout</a></td>
             
           </tr>
 

@@ -15,26 +15,52 @@
             
             <h2>Register Form</h2>
 
-        <form action="/signup" method="POST" >
+            <form action="{{ url_for('auth.signup') }}" method="POST">
 
-            
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" autocomplete="off">
-            
+    <label for="username">Username:</label>
+    <input
+        type="text"
+        id="username"
+        name="username"
+        required
+        minlength="3"
+        maxlength="30"
+        pattern="[A-Za-z0-9_]+"
+        title="Username must contain 3-30 letters, numbers or underscores"
+    >
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" autocomplete="off">
-            
+    <label for="email">Email:</label>
+    <input
+        type="email"
+        id="email"
+        name="email"
+        required
+    >
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" autocomplete="off">
+    <label for="password">Password:</label>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        minlength="8"
+        title="Password must contain at least 8 characters"
+    >
 
-            <label for="repassword">Confirm Password:</label>
-            <input type="password" id="repassword" name="repassword" autocomplete="off">
+    <label for="repassword">Confirm Password:</label>
+    <input
+        type="password"
+        id="repassword"
+        name="repassword"
+        required
+        minlength="8"
+    >
 
-            <button type="submit">Submit</button>
+    <button type="submit">Submit</button>
 
-        </form>
+</form>
+
+        
 
         <p class="mb-2" style="font-size: 18px; color: #555;">Already have an account?</p>
         <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-sm rounded-pill" style="border-width: 2px;">
