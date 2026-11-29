@@ -1,6 +1,6 @@
 ## Project: FitnessBuddy – Workout Tracking Web Application
 
-Developed FitnessBuddy, a web-based fitness tracking application using Python and Flask. Implemented user authentication with secure signup and login functionality using password hashing and session management with Flask-Login.
+I developed FitnessBuddy, a web-based fitness tracking application using Python and Flask. Implemented user authentication with secure signup and login functionality using password hashing and session management with Flask-Login.
 
 Built core features that allow authenticated users to create, view, update, and delete workout records, including tracking daily push-ups and workout comments. Designed protected routes to ensure only logged-in users can access and manage their data.
 
